@@ -1,0 +1,7 @@
+com\inventory\gestionstock\entity\Produit.class
+com\inventory\gestionstock\repository\ProduitRepository.class
+com\inventory\gestionstock\entity\Categorie.class
+com\inventory\gestionstock\entity\Fournisseur.class
+com\inventory\gestionstock\repository\FournisseurRepository.class
+com\inventory\gestionstock\repository\CategorieRepository.class
+com\inventory\gestionstock\GestionstockApplication.class
