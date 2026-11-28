@@ -36,6 +36,9 @@ public class Produit {
 
     @Column (name = "prix_unitaire", nullable = false, precision = 12, scale = 2)
     private BigDecimal prixUnitaire;
+
+    @Column(length = 1000)
+    private String description;
     
     @Column (nullable = false)
     private boolean actif;

@@ -30,7 +30,7 @@ public class Fournisseur {
     private String nom;
 
     @Column (length = 150)
-    private String mail;
+    private String email;
 
     @Column(length = 30)
     private String telephone;

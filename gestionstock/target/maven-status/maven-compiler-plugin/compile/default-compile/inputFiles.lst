@@ -1,7 +1,17 @@
+C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\controller\ProduitController.java
+C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\dto\ProduitRequestDTO.java
+C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\dto\ProduitResponseDTO.java
 C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\entity\Categorie.java
 C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\entity\Fournisseur.java
 C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\entity\Produit.java
+C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\exception\BusinessException.java
+C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\exception\GlobalExceptionHandler.java
+C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\exception\ResourceNotFoundException.java
 C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\GestionstockApplication.java
+C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\mapper\ProduitMapper.java
 C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\repository\CategorieRepository.java
 C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\repository\FournisseurRepository.java
 C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\repository\ProduitRepository.java
+C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\service\CategorieService.java
+C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\service\FournisseurService.java
+C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\service\ProduitService.java
