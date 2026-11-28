@@ -136,6 +136,20 @@ public class ProduitService {
         produit.setActif(false);
     }
 
+    // Activer un produit
+     public void activerProduit(Long id) {
+
+        Produit produit = trouverProduit(id);
+
+        if (produit.isActif()) {
+             throw new BusinessException(
+                     "Ce produit est déjà actif."
+             );
+    }
+
+        produit.setActif(true);
+    }
+
     // Méthode privée pour rechercher un produit
     private Produit trouverProduit(Long id) {
 

@@ -71,6 +71,16 @@ public class ProduitController {
         );
     }
 
+    // Activer un produit
+    @PatchMapping("/{id}/activer")
+    public ResponseEntity<Void> activerProduit(
+        @PathVariable Long id) {
+
+    produitService.activerProduit(id);
+
+    return ResponseEntity.noContent().build();
+     }
+
     // Désactiver un produit
     @PatchMapping("/{id}/desactiver")
     public ResponseEntity<Void> desactiverProduit(
