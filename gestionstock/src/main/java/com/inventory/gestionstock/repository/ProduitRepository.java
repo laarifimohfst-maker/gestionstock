@@ -13,4 +13,6 @@ public interface ProduitRepository
     Optional<Produit> findByReference(String reference);
 
     boolean existsByReference(String reference);
+
+    boolean existsByCategorie_Id(Long categorieId);
 }

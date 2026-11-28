@@ -1,4 +1,10 @@
+C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\controller\CategorieController.java
+C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\controller\FournisseurController.java
 C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\controller\ProduitController.java
+C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\dto\CategorieRequestDTO.java
+C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\dto\CategorieResponseDTO.java
+C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\dto\FournisseurRequestDTO.java
+C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\dto\FournisseurResponseDTO.java
 C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\dto\ProduitRequestDTO.java
 C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\dto\ProduitResponseDTO.java
 C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\entity\Categorie.java
@@ -8,6 +14,8 @@ C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gest
 C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\exception\GlobalExceptionHandler.java
 C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\exception\ResourceNotFoundException.java
 C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\GestionstockApplication.java
+C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\mapper\CategorieMapper.java
+C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\mapper\FournisseurMapper.java
 C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\mapper\ProduitMapper.java
 C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\repository\CategorieRepository.java
 C:\Users\hp\Downloads\gestionstock\gestionstock\src\main\java\com\inventory\gestionstock\repository\FournisseurRepository.java
