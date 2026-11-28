@@ -15,4 +15,6 @@ public interface ProduitRepository
     boolean existsByReference(String reference);
 
     boolean existsByCategorie_Id(Long categorieId);
+
+    boolean existsByFournisseur_Id(Long fournisseurId);
 }

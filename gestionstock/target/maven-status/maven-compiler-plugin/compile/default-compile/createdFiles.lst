@@ -22,6 +22,7 @@ com\inventory\gestionstock\exception\ResourceNotFoundException.class
 com\inventory\gestionstock\mapper\ProduitMapper.class
 com\inventory\gestionstock\entity\Fournisseur.class
 com\inventory\gestionstock\service\FournisseurService.class
+com\inventory\gestionstock\dto\FournisseurResponseDTO$FournisseurResponseDTOBuilder.class
 com\inventory\gestionstock\GestionstockApplication.class
 com\inventory\gestionstock\dto\CategorieResponseDTO$CategorieResponseDTOBuilder.class
 com\inventory\gestionstock\exception\GlobalExceptionHandler.class
