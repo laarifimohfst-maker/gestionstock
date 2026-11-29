@@ -1,4 +1,4 @@
-classpath:C:\Users\hp\Downloads\gestionstock\gestionstock\target\classes	45:087f128ed091d1768d01deb095609712e14aa777da5c7933ad8e6cb120b98cb5
+classpath:C:\Users\hp\Downloads\gestionstock\gestionstock\target\classes	71:ac8630368005c240f06c597d6339b68bcadd65681e7a20e1b426438549532140
 classpath:C:\Users\hp\.m2\repository\org\springframework\boot\spring-boot-starter-data-jpa\4.2.0\spring-boot-starter-data-jpa-4.2.0.jar	4760:1795802355220
 classpath:C:\Users\hp\.m2\repository\org\springframework\boot\spring-boot-starter\4.2.0\spring-boot-starter-4.2.0.jar	4766:1795802355328
 classpath:C:\Users\hp\.m2\repository\org\springframework\boot\spring-boot-starter-logging\4.2.0\spring-boot-starter-logging-4.2.0.jar	4741:1795802355300
@@ -30,9 +30,7 @@ classpath:C:\Users\hp\.m2\repository\com\sun\istack\istack-commons-runtime\4.1.2
 classpath:C:\Users\hp\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar	10681:1774452423290
 classpath:C:\Users\hp\.m2\repository\org\springframework\spring-orm\7.1.0\spring-orm-7.1.0.jar	232342:1795802356037
 classpath:C:\Users\hp\.m2\repository\org\springframework\data\spring-data-jpa\4.2.0\spring-data-jpa-4.2.0.jar	2213799:1795802356816
-classpath:C:\Users\hp\.m2\repository\org\springframework\spring-aop\7.1.0\spring-aop-7.1.0.jar	429580:1795802356160
 classpath:C:\Users\hp\.m2\repository\org\springframework\spring-tx\7.1.0\spring-tx-7.1.0.jar	293071:1795802356146
-classpath:C:\Users\hp\.m2\repository\org\springframework\spring-beans\7.1.0\spring-beans-7.1.0.jar	951681:1795802356549
 classpath:C:\Users\hp\.m2\repository\org\antlr\antlr4-runtime\4.13.2\antlr4-runtime-4.13.2.jar	326307:1774452423524
 classpath:C:\Users\hp\.m2\repository\org\springframework\spring-aspects\7.1.0\spring-aspects-7.1.0.jar	49484:1795802356257
 classpath:C:\Users\hp\.m2\repository\org\aspectj\aspectjweaver\1.9.27\aspectjweaver-1.9.27.jar	2216637:1795802356833
@@ -51,7 +49,6 @@ classpath:C:\Users\hp\.m2\repository\org\springframework\boot\spring-boot-starte
 classpath:C:\Users\hp\.m2\repository\org\springframework\boot\spring-boot-starter-jackson\4.2.0\spring-boot-starter-jackson-4.2.0.jar	4739:1795802357190
 classpath:C:\Users\hp\.m2\repository\org\springframework\boot\spring-boot-jackson\4.2.0\spring-boot-jackson-4.2.0.jar	82508:1795802357330
 classpath:C:\Users\hp\.m2\repository\tools\jackson\core\jackson-databind\3.1.8\jackson-databind-3.1.8.jar	1958993:1795802358824
-classpath:C:\Users\hp\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.21\jackson-annotations-2.21.jar	82104:1774645849688
 classpath:C:\Users\hp\.m2\repository\tools\jackson\core\jackson-core\3.1.8\jackson-core-3.1.8.jar	606159:1795802357532
 classpath:C:\Users\hp\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat\4.2.0\spring-boot-starter-tomcat-4.2.0.jar	4763:1795802357412
 classpath:C:\Users\hp\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat-runtime\4.2.0\spring-boot-starter-tomcat-runtime-4.2.0.jar	4743:1795802357454
@@ -115,3 +112,17 @@ classpath:C:\Users\hp\.m2\repository\org\springframework\boot\spring-boot-webmvc
 classpath:C:\Users\hp\.m2\repository\org\springframework\boot\spring-boot-web-server\4.2.0\spring-boot-web-server-4.2.0.jar	185845:1795802361173
 classpath:C:\Users\hp\.m2\repository\org\springframework\boot\spring-boot-resttestclient\4.2.0\spring-boot-resttestclient-4.2.0.jar	35773:1795802361103
 classpath:C:\Users\hp\.m2\repository\org\projectlombok\lombok\1.18.48\lombok-1.18.48.jar	2055065:1795808745210
+classpath:C:\Users\hp\.m2\repository\org\springframework\boot\spring-boot-starter-security\4.2.0\spring-boot-starter-security-4.2.0.jar	4740:1795975898319
+classpath:C:\Users\hp\.m2\repository\org\springframework\boot\spring-boot-security\4.2.0\spring-boot-security-4.2.0.jar	102943:1795975898437
+classpath:C:\Users\hp\.m2\repository\org\springframework\security\spring-security-config\7.2.0\spring-security-config-7.2.0.jar	2188308:1795975898830
+classpath:C:\Users\hp\.m2\repository\org\springframework\security\spring-security-core\7.2.0\spring-security-core-7.2.0.jar	642926:1795975898686
+classpath:C:\Users\hp\.m2\repository\org\springframework\security\spring-security-crypto\7.2.0\spring-security-crypto-7.2.0.jar	118834:1795975898440
+classpath:C:\Users\hp\.m2\repository\org\springframework\security\spring-security-web\7.2.0\spring-security-web-7.2.0.jar	941847:1795975898929
+classpath:C:\Users\hp\.m2\repository\org\springframework\spring-aop\7.1.0\spring-aop-7.1.0.jar	429580:1795802356160
+classpath:C:\Users\hp\.m2\repository\org\springframework\spring-beans\7.1.0\spring-beans-7.1.0.jar	951681:1795802356549
+classpath:C:\Users\hp\.m2\repository\io\jsonwebtoken\jjwt-api\0.12.6\jjwt-api-0.12.6.jar	140285:1795975898732
+classpath:C:\Users\hp\.m2\repository\io\jsonwebtoken\jjwt-impl\0.12.6\jjwt-impl-0.12.6.jar	473271:1795975898786
+classpath:C:\Users\hp\.m2\repository\io\jsonwebtoken\jjwt-jackson\0.12.6\jjwt-jackson-0.12.6.jar	9431:1795975898757
+classpath:C:\Users\hp\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.21.8\jackson-databind-2.21.8.jar	1713950:1795975899075
+classpath:C:\Users\hp\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.21\jackson-annotations-2.21.jar	82104:1774645849688
+classpath:C:\Users\hp\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.21.8\jackson-core-2.21.8.jar	599566:1795975898926
