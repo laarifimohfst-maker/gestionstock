@@ -1,1 +1,8 @@
+com\inventory\gestionstock\service\UtilisateurServiceTest.class
+com\inventory\gestionstock\service\CategorieServiceTest.class
+com\inventory\gestionstock\service\StockServiceTest.class
+com\inventory\gestionstock\service\FournisseurServiceTest.class
+com\inventory\gestionstock\service\ProduitServiceTest.class
+com\inventory\gestionstock\service\EntrepotServiceTest.class
 com\inventory\gestionstock\GestionstockApplicationTests.class
+com\inventory\gestionstock\service\MouvementStockServiceTest.class

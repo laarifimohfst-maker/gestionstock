@@ -3,6 +3,7 @@ package com.inventory.gestionstock.service;
 
 import java.util.List;
 
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -12,6 +13,7 @@ import com.inventory.gestionstock.dto.UtilisateurResponseDTO;
 import com.inventory.gestionstock.entity.Utilisateur;
 import com.inventory.gestionstock.enums.RoleUtilisateur;
 import com.inventory.gestionstock.exception.BusinessException;
+import com.inventory.gestionstock.exception.ResourceNotFoundException;
 import com.inventory.gestionstock.repository.UtilisateurRepository;
 
 import lombok.RequiredArgsConstructor;
@@ -80,4 +82,75 @@ public class UtilisateurService {
                 .dateCreation(utilisateur.getDateCreation())
                 .build();
     }
+
+
+    // Activer un utilisateur
+    public UtilisateurResponseDTO activerUtilisateur(Long id) {
+
+        Utilisateur utilisateur = utilisateurRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Utilisateur introuvable : " + id
+                        )
+                );
+
+        if (utilisateur.isActif()) {
+            throw new BusinessException(
+                    "Cet utilisateur est déjà actif."
+            );
+        }
+
+        utilisateur.setActif(true);
+
+        return convertirEnDTO(utilisateur);
+    }
+
+    // Désactiver un utilisateur
+    public UtilisateurResponseDTO desactiverUtilisateur(Long id) {
+
+        Utilisateur utilisateur = utilisateurRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Utilisateur introuvable : " + id
+                        )
+                );
+
+        if (!utilisateur.isActif()) {
+            throw new BusinessException(
+                    "Cet utilisateur est déjà désactivé."
+            );
+        }
+
+        // Empêcher un administrateur de désactiver son propre compte
+        String emailConnecte = SecurityContextHolder
+                .getContext()
+                .getAuthentication()
+                .getName();
+
+        if (utilisateur.getEmail().equalsIgnoreCase(emailConnecte)) {
+            throw new BusinessException(
+                    "Vous ne pouvez pas désactiver votre propre compte."
+            );
+        }
+
+        // Empêcher la désactivation du dernier administrateur actif
+        if (utilisateur.getRole() == RoleUtilisateur.ADMIN) {
+
+            long nombreAdminsActifs =
+                    utilisateurRepository.countByRoleAndActifTrue(
+                            RoleUtilisateur.ADMIN
+                    );
+
+            if (nombreAdminsActifs <= 1) {
+                throw new BusinessException(
+                        "Impossible de désactiver le dernier administrateur actif."
+                );
+            }
+        }
+
+        utilisateur.setActif(false);
+
+        return convertirEnDTO(utilisateur);
+    }
+
 }

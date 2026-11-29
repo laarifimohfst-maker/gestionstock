@@ -43,6 +43,7 @@ com\inventory\gestionstock\service\UtilisateurService.class
 com\inventory\gestionstock\dto\MouvementStockResponseDTO.class
 com\inventory\gestionstock\dto\LoginRequestDTO.class
 com\inventory\gestionstock\dto\MouvementStockRequestDTO.class
+com\inventory\gestionstock\controller\UtilisateurController.class
 com\inventory\gestionstock\dto\UtilisateurRequestDTO.class
 com\inventory\gestionstock\mapper\CategorieMapper.class
 com\inventory\gestionstock\dto\StockResponseDTO.class
