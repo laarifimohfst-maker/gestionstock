@@ -1,4 +1,8 @@
+com\inventory\gestionstock\integration\EntrepotIntegrationTest.class
+com\inventory\gestionstock\integration\StockIntegrationTest.class
 com\inventory\gestionstock\service\UtilisateurServiceTest.class
+com\inventory\gestionstock\integration\ProduitIntegrationTest.class
+com\inventory\gestionstock\integration\MouvementStockIntegrationTest.class
 com\inventory\gestionstock\service\CategorieServiceTest.class
 com\inventory\gestionstock\service\StockServiceTest.class
 com\inventory\gestionstock\service\FournisseurServiceTest.class

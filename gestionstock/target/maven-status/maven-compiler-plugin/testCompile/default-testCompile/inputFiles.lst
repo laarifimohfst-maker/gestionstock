@@ -1,4 +1,8 @@
 C:\Users\hp\Downloads\gestionstock\gestionstock\src\test\java\com\inventory\gestionstock\GestionstockApplicationTests.java
+C:\Users\hp\Downloads\gestionstock\gestionstock\src\test\java\com\inventory\gestionstock\integration\EntrepotIntegrationTest.java
+C:\Users\hp\Downloads\gestionstock\gestionstock\src\test\java\com\inventory\gestionstock\integration\MouvementStockIntegrationTest.java
+C:\Users\hp\Downloads\gestionstock\gestionstock\src\test\java\com\inventory\gestionstock\integration\ProduitIntegrationTest.java
+C:\Users\hp\Downloads\gestionstock\gestionstock\src\test\java\com\inventory\gestionstock\integration\StockIntegrationTest.java
 C:\Users\hp\Downloads\gestionstock\gestionstock\src\test\java\com\inventory\gestionstock\service\CategorieServiceTest.java
 C:\Users\hp\Downloads\gestionstock\gestionstock\src\test\java\com\inventory\gestionstock\service\EntrepotServiceTest.java
 C:\Users\hp\Downloads\gestionstock\gestionstock\src\test\java\com\inventory\gestionstock\service\FournisseurServiceTest.java
