@@ -45,5 +45,5 @@ jobs:
       - name: preparer maven wrapper
         run: chmod +x mvnw
 
-      - name: - name: Executer les tests et compiler le projet
+      - name: Executer les tests et compiler le projet
         run: ./mvnw clean verify
