@@ -1,4 +1,3 @@
-
 package com.inventory.gestionstock.service;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -29,20 +28,45 @@ public class AdminInitializer {
     @Value("${app.bootstrap-admin.name:}")
     private String adminName;
 
+    @Value("${app.bootstrap-admin.reset-password:false}")
+    private boolean resetPassword;
+
     @Bean
     public CommandLineRunner initialiserAdmin() {
 
         return args -> {
 
-            if (adminEmail.isBlank()
-                    || adminPassword.isBlank()
-                    || adminName.isBlank()) {
+            if (adminEmail.isBlank() || adminPassword.isBlank()) {
                 return;
             }
 
             String email = adminEmail.trim().toLowerCase();
 
-            if (utilisateurRepository.existsByEmail(email)) {
+            var utilisateurExistant =
+                    utilisateurRepository.findByEmail(email);
+
+            if (utilisateurExistant.isPresent()) {
+
+                Utilisateur admin = utilisateurExistant.get();
+
+                if (resetPassword
+                        && admin.getRole() == RoleUtilisateur.ADMIN) {
+
+                    admin.setMotDePasse(
+                            passwordEncoder.encode(adminPassword)
+                    );
+
+                    utilisateurRepository.save(admin);
+
+                    System.out.println(
+                            "Mot de passe administrateur réinitialisé."
+                    );
+                }
+
+                return;
+            }
+
+            if (adminName.isBlank()) {
                 return;
             }
 

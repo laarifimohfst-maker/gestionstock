@@ -1,5 +1,6 @@
-
 package com.inventory.gestionstock.security;
+
+import java.util.List;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -15,6 +16,9 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import lombok.RequiredArgsConstructor;
 
@@ -51,12 +55,66 @@ public class SecurityConfig {
         return new ProviderManager(authenticationProvider());
     }
 
+    // Configuration CORS
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+
+        CorsConfiguration configuration = new CorsConfiguration();
+
+        // Origine du frontend React
+        configuration.setAllowedOrigins(
+                List.of("http://localhost:5173")
+        );
+
+        // Méthodes HTTP autorisées
+        configuration.setAllowedMethods(
+                List.of(
+                        "GET",
+                        "POST",
+                        "PUT",
+                        "PATCH",
+                        "DELETE",
+                        "OPTIONS"
+                )
+        );
+
+        // En-têtes HTTP autorisés
+        configuration.setAllowedHeaders(
+                List.of(
+                        "Authorization",
+                        "Content-Type",
+                        "Accept"
+                )
+        );
+
+        // Authentification JWT sans cookies
+        configuration.setAllowCredentials(false);
+
+        // Durée du cache des requêtes preflight
+        configuration.setMaxAge(3600L);
+
+        UrlBasedCorsConfigurationSource source =
+                new UrlBasedCorsConfigurationSource();
+
+        source.registerCorsConfiguration(
+                "/api/**",
+                configuration
+        );
+
+        return source;
+    }
+
     // Configuration des autorisations
     @Bean
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http) throws Exception {
 
         http
+            // Activation de CORS
+            .cors(cors -> cors.configurationSource(
+                    corsConfigurationSource()
+            ))
+
             .csrf(csrf -> csrf.disable())
 
             .sessionManagement(session ->

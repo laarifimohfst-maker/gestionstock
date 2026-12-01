@@ -1,15 +1,14 @@
 
 import { Routes, Route, Navigate } from 'react-router-dom'
 import ProtectedRoute from './components/ProtectedRoute'
+import Login from './pages/auth/Login'
+
 
 function App() {
   return (
     <Routes>
       {/* Route publique */}
-      <Route
-        path="/login"
-        element={<h1>Page de connexion</h1>}
-      />
+      <Route path="/login" element={<Login />} />
 
       {/* Routes protégées */}
       <Route element={<ProtectedRoute />}>
