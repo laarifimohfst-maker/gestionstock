@@ -12,12 +12,12 @@ import Categories from './pages/categories/Categories'
 import Fournisseurs from './pages/fournisseurs/Fournisseurs'
 import Produits from './pages/produits/Produits'
 import Entrepots from './pages/entrepots/Entrepots'
+import Stocks from './pages/stocks/Stocks'
 
 import ProtectedRoute from './components/ProtectedRoute'
 import RoleRoute from './components/RoleRoute'
 
 import MainLayout from './layouts/MainLayout'
-
 
 const App = () => {
 
@@ -25,21 +25,14 @@ const App = () => {
 
         <Routes>
 
-            {/* ROUTE PUBLIQUE */}
-
             <Route
                 path="/login"
                 element={<Login />}
             />
 
-
-            {/* ROUTES PROTEGEES */}
-
             <Route element={<ProtectedRoute />}>
 
                 <Route element={<MainLayout />}>
-
-                    {/* PAGES COMMUNES */}
 
                     <Route
                         path="/dashboard"
@@ -51,14 +44,11 @@ const App = () => {
                         element={<AccessDenied />}
                     />
 
-
-                    {/* ROUTES ADMIN */}
+                    {/* Routes administrateur */}
 
                     <Route
                         element={
-                            <RoleRoute
-                                allowedRoles={['ADMIN']}
-                            />
+                            <RoleRoute allowedRoles={['ADMIN']} />
                         }
                     >
 
@@ -84,39 +74,29 @@ const App = () => {
 
                         <Route
                             path="/utilisateurs"
-                            element={
-                                <h1>Gestion des utilisateurs</h1>
-                            }
+                            element={<h1>Gestion des utilisateurs</h1>}
                         />
 
                     </Route>
 
-
-                    {/* ROUTES ADMIN ET GESTIONNAIRE */}
+                    {/* Routes communes */}
 
                     <Route
                         element={
                             <RoleRoute
-                                allowedRoles={[
-                                    'ADMIN',
-                                    'GESTIONNAIRE'
-                                ]}
+                                allowedRoles={['ADMIN', 'GESTIONNAIRE']}
                             />
                         }
                     >
 
                         <Route
                             path="/stocks"
-                            element={
-                                <h1>Gestion des stocks</h1>
-                            }
+                            element={<Stocks />}
                         />
 
                         <Route
                             path="/mouvements"
-                            element={
-                                <h1>Mouvements de stock</h1>
-                            }
+                            element={<h1>Mouvements de stock</h1>}
                         />
 
                     </Route>
@@ -125,27 +105,14 @@ const App = () => {
 
             </Route>
 
-
-            {/* REDIRECTIONS */}
-
             <Route
                 path="/"
-                element={
-                    <Navigate
-                        to="/dashboard"
-                        replace
-                    />
-                }
+                element={<Navigate to="/dashboard" replace />}
             />
 
             <Route
                 path="*"
-                element={
-                    <Navigate
-                        to="/dashboard"
-                        replace
-                    />
-                }
+                element={<Navigate to="/dashboard" replace />}
             />
 
         </Routes>

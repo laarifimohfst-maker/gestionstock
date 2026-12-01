@@ -1,4 +1,3 @@
-
 package com.inventory.gestionstock.mapper;
 
 import org.springframework.stereotype.Component;
@@ -11,7 +10,6 @@ import com.inventory.gestionstock.entity.Stock;
 @Component
 public class StockMapper {
 
-    // Entity vers ResponseDTO
     public StockResponseDTO toResponseDTO(Stock stock) {
 
         Produit produit = stock.getProduit();
@@ -33,7 +31,7 @@ public class StockMapper {
 
                 .stockFaible(
                     stock.getQuantiteDisponible()
-                    < stock.getSeuilMinimal()
+                    <= stock.getSeuilMinimal()
                 )
 
                 .dateMiseAJour(stock.getDateMiseAJour())
