@@ -5,17 +5,14 @@ import {
 } from 'react-router-dom'
 
 import Login from './pages/auth/Login'
-
 import AccessDenied from './pages/AccessDenied'
 
 import Dashboard from './pages/dashboard/Dashboard'
-
 import Categories from './pages/categories/Categories'
-
 import Fournisseurs from './pages/fournisseurs/Fournisseurs'
+import Produits from './pages/produits/Produits'
 
 import ProtectedRoute from './components/ProtectedRoute'
-
 import RoleRoute from './components/RoleRoute'
 
 import MainLayout from './layouts/MainLayout'
@@ -66,9 +63,7 @@ const App = () => {
 
                         <Route
                             path="/produits"
-                            element={
-                                <h1>Gestion des produits</h1>
-                            }
+                            element={<Produits />}
                         />
 
                         <Route
