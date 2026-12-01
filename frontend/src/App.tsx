@@ -11,6 +11,7 @@ import Dashboard from './pages/dashboard/Dashboard'
 import Categories from './pages/categories/Categories'
 import Fournisseurs from './pages/fournisseurs/Fournisseurs'
 import Produits from './pages/produits/Produits'
+import Entrepots from './pages/entrepots/Entrepots'
 
 import ProtectedRoute from './components/ProtectedRoute'
 import RoleRoute from './components/RoleRoute'
@@ -78,9 +79,7 @@ const App = () => {
 
                         <Route
                             path="/entrepots"
-                            element={
-                                <h1>Gestion des entrepôts</h1>
-                            }
+                            element={<Entrepots />}
                         />
 
                         <Route

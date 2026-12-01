@@ -1,0 +1,852 @@
+/* PAGE PRINCIPALE */
+
+.entrepots-page {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    width: 100%;
+    min-width: 0;
+    color: #0f172a;
+}
+
+
+/* EN-TETE */
+
+.entrepots-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.entrepots-header h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.entrepots-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.entrepots-header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+
+/* BOUTONS */
+
+.entrepot-primary-button,
+.entrepot-secondary-button,
+.entrepot-danger-button,
+.entrepot-success-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 18px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.entrepot-primary-button {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.entrepot-primary-button:hover:not(:disabled) {
+    background: #1d4ed8;
+}
+
+.entrepot-secondary-button {
+    border-color: #cbd5e1;
+    background: #ffffff;
+    color: #475569;
+}
+
+.entrepot-secondary-button:hover:not(:disabled) {
+    background: #f1f5f9;
+}
+
+.entrepot-danger-button {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.entrepot-danger-button:hover:not(:disabled) {
+    background: #b91c1c;
+}
+
+.entrepot-success-button {
+    background: #16a34a;
+    color: #ffffff;
+}
+
+.entrepot-success-button:hover:not(:disabled) {
+    background: #15803d;
+}
+
+.entrepots-page button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.entrepots-page button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+
+/* STATISTIQUES */
+
+.entrepots-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.entrepot-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
+}
+
+.entrepot-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.entrepot-stat-card span {
+    display: block;
+    margin-bottom: 8px;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.entrepot-stat-card strong {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+
+/* PANNEAU PRINCIPAL */
+
+.entrepots-panel {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
+}
+
+.entrepots-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.entrepots-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #2563eb;
+}
+
+.entrepots-panel-title h2 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 18px;
+}
+
+.entrepots-count {
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* RECHERCHE ET FILTRES */
+
+.entrepots-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.entrepots-search {
+    position: relative;
+    flex: 1 1 280px;
+    min-width: 0;
+}
+
+.entrepots-search svg {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    color: #94a3b8;
+    pointer-events: none;
+}
+
+.entrepots-search input,
+.entrepots-toolbar select {
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.entrepots-search input {
+    width: 100%;
+    padding-left: 40px;
+}
+
+.entrepots-toolbar select {
+    min-width: 160px;
+    cursor: pointer;
+}
+
+.entrepots-search input:focus,
+.entrepots-toolbar select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.entrepots-result-count {
+    width: 100%;
+    color: #64748b;
+    font-size: 13px;
+}
+
+
+/* TABLEAU */
+
+.entrepots-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.entrepots-table {
+    width: 100%;
+    min-width: 780px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+.entrepots-table th {
+    padding: 15px 18px;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.entrepots-table td {
+    padding: 18px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.entrepots-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.entrepots-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.entrepots-table th:last-child {
+    width: 110px;
+    text-align: center;
+}
+
+.entrepot-code {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    font-family: monospace;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.entrepot-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.entrepot-name > div:last-child {
+    min-width: 0;
+}
+
+.entrepot-name strong {
+    display: block;
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.entrepot-name small {
+    display: -webkit-box;
+    max-width: 260px;
+    margin-top: 5px;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.entrepot-row-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.entrepot-address {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    line-height: 1.6;
+}
+
+.entrepot-address svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: #64748b;
+}
+
+
+/* STATUTS */
+
+.entrepot-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.entrepot-badge-active {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.entrepot-badge-inactive {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.entrepot-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+
+/* ACTIONS */
+
+.entrepots-row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.entrepot-edit-button,
+.entrepot-disable-button,
+.entrepot-enable-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.entrepot-edit-button {
+    border-color: #dbeafe;
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.entrepot-edit-button:hover:not(:disabled) {
+    background: #dbeafe;
+}
+
+.entrepot-disable-button {
+    border-color: #fee2e2;
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.entrepot-disable-button:hover:not(:disabled) {
+    background: #fee2e2;
+}
+
+.entrepot-enable-button {
+    border-color: #bbf7d0;
+    background: #f0fdf4;
+    color: #16a34a;
+}
+
+.entrepot-enable-button:hover:not(:disabled) {
+    background: #dcfce7;
+}
+
+
+/* ETATS DE LA PAGE */
+
+.entrepots-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 260px;
+    padding: 30px;
+    text-align: center;
+    color: #64748b;
+}
+
+.entrepots-state h3 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 18px;
+}
+
+.entrepots-state p {
+    max-width: 450px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* NOTIFICATIONS */
+
+.entrepot-success-banner,
+.entrepot-error-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.entrepot-success-banner {
+    align-items: center;
+    border: 1px solid #bbf7d0;
+    background: #f0fdf4;
+    color: #15803d;
+}
+
+.entrepot-error-banner {
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.entrepot-success-banner svg,
+.entrepot-error-banner svg {
+    flex-shrink: 0;
+}
+
+.entrepot-success-banner span {
+    flex: 1;
+    min-width: 0;
+}
+
+.entrepot-error-banner p {
+    margin: 6px 0 0;
+}
+
+
+/* FENETRES MODALES */
+
+.entrepot-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(580px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    overflow-y: auto;
+    border: none;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.2);
+}
+
+.entrepot-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+.entrepot-confirm-dialog {
+    width: min(460px, calc(100% - 32px));
+}
+
+.entrepot-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 24px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.entrepot-modal-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.entrepot-modal-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.entrepot-success-icon {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.entrepot-danger-icon {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.entrepot-modal-header h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+}
+
+.entrepot-modal-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.entrepot-close-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.entrepot-close-button:hover:not(:disabled) {
+    background: rgba(100, 116, 139, 0.12);
+}
+
+.entrepot-modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px;
+}
+
+.entrepot-modal-body h2 {
+    margin: 0;
+    font-size: 21px;
+}
+
+.entrepot-modal-body p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+
+/* FORMULAIRE */
+
+.entrepot-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.entrepot-form-group label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.entrepot-form-group input,
+.entrepot-form-group textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.entrepot-form-group textarea {
+    min-height: 80px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.entrepot-form-group input:focus,
+.entrepot-form-group textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.entrepot-form-group input:disabled,
+.entrepot-form-group textarea:disabled {
+    background: #f8fafc;
+    cursor: not-allowed;
+}
+
+.entrepot-form-group [aria-invalid="true"] {
+    border-color: #dc2626;
+}
+
+.entrepot-field-error {
+    color: #dc2626;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.entrepot-field-help {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.entrepot-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px 24px;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.entrepot-warning {
+    padding: 12px;
+    border: 1px solid #fed7aa;
+    border-radius: 8px;
+    background: #fff7ed;
+    color: #9a3412;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* ANIMATION */
+
+.entrepot-spinner {
+    animation: entrepot-spin 1s linear infinite;
+}
+
+@keyframes entrepot-spin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+
+    .entrepots-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+
+    .entrepots-page {
+        gap: 20px;
+    }
+
+    .entrepots-header h1 {
+        font-size: 24px;
+    }
+
+    .entrepots-panel-header,
+    .entrepots-toolbar {
+        padding: 16px;
+    }
+
+    .entrepot-stat-card {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .entrepot-stat-icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .entrepot-stat-card strong {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .entrepots-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .entrepots-header-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .entrepots-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .entrepots-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .entrepots-search,
+    .entrepots-toolbar select {
+        flex: initial;
+        width: 100%;
+    }
+
+    .entrepots-state {
+        padding: 20px;
+    }
+
+    .entrepot-modal-header,
+    .entrepot-modal-body,
+    .entrepot-modal-footer {
+        padding: 18px;
+    }
+
+    .entrepot-modal-header h2 {
+        font-size: 17px;
+    }
+
+    .entrepot-modal-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .entrepot-primary-button,
+    .entrepot-secondary-button,
+    .entrepot-danger-button,
+    .entrepot-success-button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .entrepot-spinner {
+        animation: none;
+    }
+
+    .entrepots-page button {
+        transition: none;
+    }
+}
