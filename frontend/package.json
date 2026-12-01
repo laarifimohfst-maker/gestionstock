@@ -12,6 +12,7 @@
   "dependencies": {
     "@hookform/resolvers": "^7.0.10",
     "axios": "^1.21.1",
+    "lucide-react": "^1.85.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.92.0",

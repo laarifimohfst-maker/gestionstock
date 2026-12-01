@@ -1,4 +1,3 @@
-
 import {
     createContext,
     useContext,
@@ -26,6 +25,11 @@ interface AuthProviderProps {
     children: ReactNode
 }
 
+// Normalisation des rôles retournés par le backend
+const normalizeRole = (role: string): string => {
+    return role.replace(/^ROLE_/, '')
+}
+
 export const AuthProvider = ({ children }: AuthProviderProps) => {
 
     const [user, setUser] = useState<AuthResponse | null>(() => {
@@ -40,7 +44,9 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
             tokenType: 'Bearer',
             expiresIn: 0,
             email: localStorage.getItem('email') || '',
-            role: localStorage.getItem('role') || ''
+            role: normalizeRole(
+                localStorage.getItem('role') || ''
+            )
         }
     })
 
@@ -50,11 +56,27 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
 
         const response = await loginService(credentials)
 
-        localStorage.setItem('token', response.accessToken)
-        localStorage.setItem('email', response.email)
-        localStorage.setItem('role', response.role)
+        const normalizedResponse: AuthResponse = {
+            ...response,
+            role: normalizeRole(response.role)
+        }
 
-        setUser(response)
+        localStorage.setItem(
+            'token',
+            normalizedResponse.accessToken
+        )
+
+        localStorage.setItem(
+            'email',
+            normalizedResponse.email
+        )
+
+        localStorage.setItem(
+            'role',
+            normalizedResponse.role
+        )
+
+        setUser(normalizedResponse)
     }
 
     const logout = (): void => {
