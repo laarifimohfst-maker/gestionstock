@@ -1,0 +1,239 @@
+
+/* FENETRE MODALE */
+
+.confirmation-suppression-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(460px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #0f172a;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.2);
+}
+
+.confirmation-suppression-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+
+/* EN-TETE */
+
+.confirmation-suppression-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 24px 24px 0;
+}
+
+.confirmation-suppression-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.confirmation-suppression-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.confirmation-suppression-close:hover:not(:disabled) {
+    background: #f1f5f9;
+}
+
+
+/* CONTENU */
+
+.confirmation-suppression-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px 24px 24px;
+}
+
+.confirmation-suppression-body h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.confirmation-suppression-body p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #64748b;
+    overflow-wrap: anywhere;
+}
+
+.confirmation-suppression-body strong {
+    color: #1e293b;
+}
+
+.confirmation-suppression-body
+.confirmation-suppression-warning {
+    padding: 12px;
+    border: 1px solid #fed7aa;
+    border-radius: 8px;
+    background: #fff7ed;
+    color: #9a3412;
+    font-size: 13px;
+}
+
+
+/* ERREURS */
+
+.confirmation-suppression-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.confirmation-suppression-error svg {
+    flex-shrink: 0;
+}
+
+
+/* BOUTONS */
+
+.confirmation-suppression-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px 24px;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.confirmation-suppression-cancel,
+.confirmation-suppression-confirm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.confirmation-suppression-cancel {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #475569;
+}
+
+.confirmation-suppression-cancel:hover:not(:disabled) {
+    background: #f1f5f9;
+}
+
+.confirmation-suppression-confirm {
+    border: 1px solid #dc2626;
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.confirmation-suppression-confirm:hover:not(:disabled) {
+    background: #b91c1c;
+}
+
+.confirmation-suppression-close:disabled,
+.confirmation-suppression-cancel:disabled,
+.confirmation-suppression-confirm:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.confirmation-suppression-dialog button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+
+/* ANIMATION */
+
+.confirmation-suppression-spinner {
+    animation: confirmation-suppression-spin 1s linear infinite;
+}
+
+@keyframes confirmation-suppression-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+
+    .confirmation-suppression-header {
+        padding: 18px 18px 0;
+    }
+
+    .confirmation-suppression-body,
+    .confirmation-suppression-footer {
+        padding: 18px;
+    }
+
+    .confirmation-suppression-body h2 {
+        font-size: 18px;
+    }
+
+    .confirmation-suppression-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .confirmation-suppression-cancel,
+    .confirmation-suppression-confirm {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .confirmation-suppression-spinner {
+        animation: none;
+    }
+
+    .confirmation-suppression-cancel,
+    .confirmation-suppression-confirm {
+        transition: none;
+    }
+}

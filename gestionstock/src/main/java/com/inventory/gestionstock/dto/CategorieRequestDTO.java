@@ -10,10 +10,18 @@ import lombok.Setter;
 @Setter
 public class CategorieRequestDTO {
 
-    @NotBlank(message = "Le nom de la catégorie est obligatoire")
-    @Size(max = 100, message = "Le nom ne doit pas dépasser 100 caractères")
+    @NotBlank(
+        message = "Le nom de la catégorie est obligatoire"
+    )
+    @Size(
+        max = 60,
+        message = "Le nom ne doit pas dépasser 60 caractères"
+    )
     private String nom;
 
-    @Size(max = 500, message = "La description ne doit pas dépasser 500 caractères")
+    @Size(
+        max = 500,
+        message = "La description ne doit pas dépasser 500 caractères"
+    )
     private String description;
 }

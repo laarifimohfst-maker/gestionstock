@@ -1,0 +1,349 @@
+
+/* ==================================================
+   FENETRE MODALE
+   ================================================== */
+
+.categorie-form-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(540px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #0f172a;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.2);
+}
+
+.categorie-form-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+.categorie-form-modal {
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* ==================================================
+   EN-TETE
+   ================================================== */
+
+.categorie-form-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 24px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.categorie-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.categorie-form-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.categorie-form-header h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.categorie-form-header p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #64748b;
+}
+
+.categorie-form-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.categorie-form-close:hover:not(:disabled) {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+
+/* ==================================================
+   CORPS DU FORMULAIRE
+   ================================================== */
+
+.categorie-form-body {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px;
+}
+
+.categorie-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.categorie-form-group label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.categorie-form-required {
+    margin-left: 5px;
+    color: #dc2626;
+}
+
+.categorie-form-optional {
+    margin-left: 6px;
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+
+/* ==================================================
+   CHAMPS DE SAISIE
+   ================================================== */
+
+.categorie-form-group input,
+.categorie-form-group textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.categorie-form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.categorie-form-group input::placeholder,
+.categorie-form-group textarea::placeholder {
+    color: #94a3b8;
+}
+
+.categorie-form-group input:focus,
+.categorie-form-group textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.categorie-form-group input:disabled,
+.categorie-form-group textarea:disabled {
+    background: #f8fafc;
+    cursor: not-allowed;
+}
+
+.categorie-form-help {
+    color: #64748b;
+    font-size: 12px;
+}
+
+
+/* ==================================================
+   VALIDATION ET ERREURS
+   ================================================== */
+
+.categorie-form-group .categorie-form-invalid {
+    border-color: #dc2626;
+}
+
+.categorie-form-group .categorie-form-invalid:focus {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.categorie-form-field-error {
+    color: #dc2626;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.categorie-form-server-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.categorie-form-server-error svg {
+    flex-shrink: 0;
+}
+
+
+/* ==================================================
+   PIED DU FORMULAIRE
+   ================================================== */
+
+.categorie-form-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px 24px;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.categorie-form-cancel,
+.categorie-form-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.categorie-form-cancel {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #475569;
+}
+
+.categorie-form-cancel:hover:not(:disabled) {
+    background: #f1f5f9;
+}
+
+.categorie-form-submit {
+    border: 1px solid #2563eb;
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.categorie-form-submit:hover:not(:disabled) {
+    background: #1d4ed8;
+}
+
+.categorie-form-close:disabled,
+.categorie-form-cancel:disabled,
+.categorie-form-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.categorie-form-close:focus-visible,
+.categorie-form-cancel:focus-visible,
+.categorie-form-submit:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+
+/* ==================================================
+   ANIMATION
+   ================================================== */
+
+.categorie-form-spinner {
+    animation: categorie-form-spin 1s linear infinite;
+}
+
+@keyframes categorie-form-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ==================================================
+   RESPONSIVE
+   ================================================== */
+
+@media (max-width: 480px) {
+
+    .categorie-form-header,
+    .categorie-form-body,
+    .categorie-form-footer {
+        padding: 18px;
+    }
+
+    .categorie-form-header h2 {
+        font-size: 17px;
+    }
+
+    .categorie-form-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .categorie-form-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .categorie-form-cancel,
+    .categorie-form-submit {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .categorie-form-spinner {
+        animation: none;
+    }
+
+    .categorie-form-group input,
+    .categorie-form-group textarea,
+    .categorie-form-cancel,
+    .categorie-form-submit {
+        transition: none;
+    }
+}

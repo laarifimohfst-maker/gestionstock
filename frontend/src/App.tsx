@@ -3,19 +3,23 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 
 import Login from './pages/auth/Login'
 import AccessDenied from './pages/AccessDenied'
+
 import Dashboard from './pages/dashboard/Dashboard'
+import Categories from './pages/categories/Categories'
 
 import ProtectedRoute from './components/ProtectedRoute'
 import RoleRoute from './components/RoleRoute'
 
 import MainLayout from './layouts/MainLayout'
 
+
 const App = () => {
 
     return (
+
         <Routes>
 
-            {/* Route publique */}
+            {/* ROUTE PUBLIQUE */}
 
             <Route
                 path="/login"
@@ -23,15 +27,13 @@ const App = () => {
             />
 
 
-            {/* Routes protégées */}
+            {/* ROUTES PROTEGEES */}
 
             <Route element={<ProtectedRoute />}>
 
-                {/* Layout principal */}
-
                 <Route element={<MainLayout />}>
 
-                    {/* Pages communes */}
+                    {/* PAGES COMMUNES */}
 
                     <Route
                         path="/dashboard"
@@ -44,7 +46,7 @@ const App = () => {
                     />
 
 
-                    {/* Routes réservées aux administrateurs */}
+                    {/* ROUTES ADMINISTRATEUR */}
 
                     <Route
                         element={
@@ -56,33 +58,41 @@ const App = () => {
 
                         <Route
                             path="/produits"
-                            element={<h1>Gestion des produits</h1>}
+                            element={
+                                <h1>Gestion des produits</h1>
+                            }
                         />
 
                         <Route
                             path="/categories"
-                            element={<h1>Gestion des catégories</h1>}
+                            element={<Categories />}
                         />
 
                         <Route
                             path="/fournisseurs"
-                            element={<h1>Gestion des fournisseurs</h1>}
+                            element={
+                                <h1>Gestion des fournisseurs</h1>
+                            }
                         />
 
                         <Route
                             path="/entrepots"
-                            element={<h1>Gestion des entrepôts</h1>}
+                            element={
+                                <h1>Gestion des entrepôts</h1>
+                            }
                         />
 
                         <Route
                             path="/utilisateurs"
-                            element={<h1>Gestion des utilisateurs</h1>}
+                            element={
+                                <h1>Gestion des utilisateurs</h1>
+                            }
                         />
 
                     </Route>
 
 
-                    {/* Routes ADMIN et GESTIONNAIRE */}
+                    {/* ROUTES ADMIN ET GESTIONNAIRE */}
 
                     <Route
                         element={
@@ -97,12 +107,16 @@ const App = () => {
 
                         <Route
                             path="/stocks"
-                            element={<h1>Gestion des stocks</h1>}
+                            element={
+                                <h1>Gestion des stocks</h1>
+                            }
                         />
 
                         <Route
                             path="/mouvements"
-                            element={<h1>Mouvements de stock</h1>}
+                            element={
+                                <h1>Mouvements de stock</h1>
+                            }
                         />
 
                     </Route>
@@ -112,19 +126,29 @@ const App = () => {
             </Route>
 
 
-            {/* Redirection de la racine */}
+            {/* REDIRECTION DE LA RACINE */}
 
             <Route
                 path="/"
-                element={<Navigate to="/dashboard" replace />}
+                element={
+                    <Navigate
+                        to="/dashboard"
+                        replace
+                    />
+                }
             />
 
 
-            {/* Route inconnue */}
+            {/* ROUTE INCONNUE */}
 
             <Route
                 path="*"
-                element={<Navigate to="/dashboard" replace />}
+                element={
+                    <Navigate
+                        to="/dashboard"
+                        replace
+                    />
+                }
             />
 
         </Routes>
