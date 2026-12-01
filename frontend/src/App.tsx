@@ -1,13 +1,21 @@
-
-import { Routes, Route, Navigate } from 'react-router-dom'
+import {
+    Routes,
+    Route,
+    Navigate
+} from 'react-router-dom'
 
 import Login from './pages/auth/Login'
+
 import AccessDenied from './pages/AccessDenied'
 
 import Dashboard from './pages/dashboard/Dashboard'
+
 import Categories from './pages/categories/Categories'
 
+import Fournisseurs from './pages/fournisseurs/Fournisseurs'
+
 import ProtectedRoute from './components/ProtectedRoute'
+
 import RoleRoute from './components/RoleRoute'
 
 import MainLayout from './layouts/MainLayout'
@@ -46,7 +54,7 @@ const App = () => {
                     />
 
 
-                    {/* ROUTES ADMINISTRATEUR */}
+                    {/* ROUTES ADMIN */}
 
                     <Route
                         element={
@@ -70,9 +78,7 @@ const App = () => {
 
                         <Route
                             path="/fournisseurs"
-                            element={
-                                <h1>Gestion des fournisseurs</h1>
-                            }
+                            element={<Fournisseurs />}
                         />
 
                         <Route
@@ -126,7 +132,7 @@ const App = () => {
             </Route>
 
 
-            {/* REDIRECTION DE LA RACINE */}
+            {/* REDIRECTIONS */}
 
             <Route
                 path="/"
@@ -137,9 +143,6 @@ const App = () => {
                     />
                 }
             />
-
-
-            {/* ROUTE INCONNUE */}
 
             <Route
                 path="*"
