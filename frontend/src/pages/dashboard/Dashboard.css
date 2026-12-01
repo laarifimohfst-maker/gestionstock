@@ -1,0 +1,506 @@
+
+/* ==================================================
+   DASHBOARD PRINCIPAL
+   ================================================== */
+
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    width: 100%;
+    min-width: 0;
+    color: #0f172a;
+}
+
+
+/* ==================================================
+   EN-TETE
+   ================================================== */
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.dashboard-header h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.dashboard-header p {
+    margin: 0;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.dashboard-last-update {
+    display: block;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+
+/* ==================================================
+   BOUTON ACTUALISER
+   ================================================== */
+
+.dashboard-refresh-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.dashboard-refresh-button:hover:not(:disabled) {
+    background: #1d4ed8;
+}
+
+.dashboard-refresh-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.dashboard-refresh-button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+
+/* ==================================================
+   SECTIONS
+   ================================================== */
+
+.dashboard-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 0;
+}
+
+.dashboard-section h2,
+.dashboard-panel h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.dashboard-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.dashboard-period {
+    font-size: 13px;
+    color: #64748b;
+}
+
+
+/* ==================================================
+   GRILLE DES STATISTIQUES
+   ================================================== */
+
+.dashboard-stats-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+}
+
+
+/* ==================================================
+   CARTES STATISTIQUES
+   ================================================== */
+
+.dashboard-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.dashboard-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(15, 23, 42, 0.08);
+}
+
+.dashboard-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    border-radius: 12px;
+}
+
+.dashboard-stat-content {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.dashboard-stat-label {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.dashboard-stat-value {
+    color: #0f172a;
+    font-size: 25px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==================================================
+   COULEURS DES ICONES
+   ================================================== */
+
+.dashboard-stat-icon.blue {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.dashboard-stat-icon.purple {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+.dashboard-stat-icon.cyan {
+    background: #cffafe;
+    color: #0891b2;
+}
+
+.dashboard-stat-icon.indigo {
+    background: #e0e7ff;
+    color: #4f46e5;
+}
+
+.dashboard-stat-icon.slate {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.dashboard-stat-icon.green {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.dashboard-stat-icon.orange {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.dashboard-stat-icon.red {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+
+/* ==================================================
+   PANNEAUX
+   ================================================== */
+
+.dashboard-panel {
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
+    overflow: hidden;
+}
+
+.dashboard-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #2563eb;
+}
+
+.dashboard-warning-icon {
+    color: #d97706;
+}
+
+
+/* ==================================================
+   TABLEAUX
+   ================================================== */
+
+.dashboard-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.dashboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+.dashboard-table th {
+    padding: 14px 18px;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.dashboard-table td {
+    padding: 16px 18px;
+    color: #334155;
+    border-bottom: 1px solid #f1f5f9;
+    white-space: nowrap;
+}
+
+.dashboard-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.dashboard-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.dashboard-bold {
+    font-weight: 600;
+}
+
+
+/* ==================================================
+   BADGES
+   ================================================== */
+
+.dashboard-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.dashboard-badge.badge-green {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.dashboard-badge.badge-red {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.dashboard-badge.badge-orange {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.dashboard-badge.badge-blue {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+
+/* ==================================================
+   ETATS VIDES
+   ================================================== */
+
+.dashboard-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 160px;
+    padding: 25px;
+    text-align: center;
+    color: #64748b;
+}
+
+.dashboard-empty p {
+    margin: 0;
+    font-size: 14px;
+}
+
+
+/* ==================================================
+   CHARGEMENT ET ERREURS
+   ================================================== */
+
+.dashboard-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    min-height: 350px;
+    padding: 25px;
+    text-align: center;
+    color: #2563eb;
+}
+
+.dashboard-state h2 {
+    margin: 0;
+    font-size: 20px;
+    color: #1e293b;
+}
+
+.dashboard-state p {
+    margin: 0;
+    max-width: 500px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.dashboard-error {
+    color: #dc2626;
+}
+
+.dashboard-error-banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    color: #b91c1c;
+    font-size: 14px;
+}
+
+.dashboard-error-banner svg {
+    flex-shrink: 0;
+}
+
+
+/* ==================================================
+   ANIMATION DE CHARGEMENT
+   ================================================== */
+
+.dashboard-spinner {
+    animation: dashboard-spin 1s linear infinite;
+}
+
+@keyframes dashboard-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ==================================================
+   RESPONSIVE
+   ================================================== */
+
+@media (max-width: 768px) {
+
+    .dashboard {
+        gap: 22px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 24px;
+    }
+
+    .dashboard-stats-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .dashboard-stat-card {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .dashboard-stat-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .dashboard-stat-value {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .dashboard-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-refresh-button {
+        width: 100%;
+    }
+
+    .dashboard-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-stat-card {
+        padding: 18px;
+    }
+
+    .dashboard-panel-header {
+        padding: 16px;
+    }
+
+    .dashboard-table th,
+    .dashboard-table td {
+        padding: 12px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dashboard-spinner {
+        animation: none;
+    }
+
+    .dashboard-stat-card {
+        transition: none;
+    }
+
+    .dashboard-stat-card:hover {
+        transform: none;
+    }
+}

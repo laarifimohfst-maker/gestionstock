@@ -1,3 +1,4 @@
+
 package com.inventory.gestionstock.security;
 
 import java.util.List;
@@ -129,6 +130,10 @@ public class SecurityConfig {
 
                 // Authentification publique
                 .requestMatchers("/api/auth/**").permitAll()
+
+                // Dashboard : ADMIN et GESTIONNAIRE
+                .requestMatchers("/api/dashboard/**")
+                    .hasAnyRole("ADMIN", "GESTIONNAIRE")
 
                 // Gestion des utilisateurs : ADMIN uniquement
                 .requestMatchers("/api/utilisateurs/**")

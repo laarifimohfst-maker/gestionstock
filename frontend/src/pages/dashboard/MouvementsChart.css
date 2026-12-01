@@ -1,0 +1,107 @@
+
+/* ==================================================
+   PANNEAU DU GRAPHIQUE
+   ================================================== */
+
+.mouvements-chart {
+    width: 100%;
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
+    overflow: hidden;
+}
+
+
+/* ==================================================
+   EN-TETE
+   ================================================== */
+
+.mouvements-chart-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #2563eb;
+}
+
+.mouvements-chart-header svg {
+    flex-shrink: 0;
+}
+
+.mouvements-chart-header h2 {
+    margin: 0 0 6px;
+    color: #1e293b;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.mouvements-chart-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+
+/* ==================================================
+   CONTENEUR DU GRAPHIQUE
+   ================================================== */
+
+.mouvements-chart-container {
+    width: 100%;
+    min-width: 0;
+    height: 350px;
+    padding: 20px 15px;
+    box-sizing: border-box;
+}
+
+
+/* ==================================================
+   ABSENCE DE MOUVEMENTS
+   ================================================== */
+
+.mouvements-chart-information {
+    margin: 20px 20px 0;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #64748b;
+    text-align: center;
+    font-size: 13px;
+}
+
+
+/* ==================================================
+   RESPONSIVE
+   ================================================== */
+
+@media (max-width: 768px) {
+
+    .mouvements-chart-container {
+        height: 300px;
+        padding: 15px 5px;
+    }
+
+    .mouvements-chart-header {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .mouvements-chart-container {
+        height: 260px;
+        padding: 10px 0;
+    }
+
+    .mouvements-chart-header h2 {
+        font-size: 16px;
+    }
+
+    .mouvements-chart-header p {
+        font-size: 12px;
+    }
+}

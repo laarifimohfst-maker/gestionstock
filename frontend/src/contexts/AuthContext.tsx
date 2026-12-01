@@ -1,6 +1,5 @@
+
 import {
-    createContext,
-    useContext,
     useState,
     type ReactNode
 } from 'react'
@@ -12,14 +11,7 @@ import type {
 
 import { login as loginService } from '../services/authService'
 
-interface AuthContextType {
-    user: AuthResponse | null
-    isAuthenticated: boolean
-    login: (credentials: LoginRequest) => Promise<void>
-    logout: () => void
-}
-
-const AuthContext = createContext<AuthContextType | undefined>(undefined)
+import { AuthContext } from './auth-context'
 
 interface AuthProviderProps {
     children: ReactNode
@@ -33,6 +25,7 @@ const normalizeRole = (role: string): string => {
 export const AuthProvider = ({ children }: AuthProviderProps) => {
 
     const [user, setUser] = useState<AuthResponse | null>(() => {
+
         const token = localStorage.getItem('token')
 
         if (!token) {
@@ -100,17 +93,4 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
             {children}
         </AuthContext.Provider>
     )
-}
-
-export const useAuth = (): AuthContextType => {
-
-    const context = useContext(AuthContext)
-
-    if (!context) {
-        throw new Error(
-            'useAuth doit être utilisé à l’intérieur de AuthProvider'
-        )
-    }
-
-    return context
 }

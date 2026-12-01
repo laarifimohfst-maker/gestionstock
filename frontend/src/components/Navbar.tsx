@@ -1,6 +1,6 @@
 import { Menu, UserRound } from 'lucide-react'
 import { useLocation } from 'react-router-dom'
-import { useAuth } from '../contexts/AuthContext'
+import { useAuth } from '../contexts/useAuth'
 import './Navbar.css'
 
 interface NavbarProps {
