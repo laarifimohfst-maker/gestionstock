@@ -1,8 +1,4 @@
-import {
-    Routes,
-    Route,
-    Navigate
-} from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 
 import Login from './pages/auth/Login'
 import AccessDenied from './pages/AccessDenied'
@@ -14,25 +10,18 @@ import Produits from './pages/produits/Produits'
 import Entrepots from './pages/entrepots/Entrepots'
 import Stocks from './pages/stocks/Stocks'
 import Mouvements from './pages/mouvements/Mouvements'
+import Utilisateurs from './pages/utilisateurs/Utilisateurs'
 
 import ProtectedRoute from './components/ProtectedRoute'
 import RoleRoute from './components/RoleRoute'
-
 import MainLayout from './layouts/MainLayout'
 
 const App = () => {
-
     return (
-
         <Routes>
-
-            <Route
-                path="/login"
-                element={<Login />}
-            />
+            <Route path="/login" element={<Login />} />
 
             <Route element={<ProtectedRoute />}>
-
                 <Route element={<MainLayout />}>
 
                     <Route
@@ -45,14 +34,11 @@ const App = () => {
                         element={<AccessDenied />}
                     />
 
-                    {/* Routes administrateur */}
-
                     <Route
                         element={
                             <RoleRoute allowedRoles={['ADMIN']} />
                         }
                     >
-
                         <Route
                             path="/produits"
                             element={<Produits />}
@@ -75,12 +61,9 @@ const App = () => {
 
                         <Route
                             path="/utilisateurs"
-                            element={<h1>Gestion des utilisateurs</h1>}
+                            element={<Utilisateurs />}
                         />
-
                     </Route>
-
-                    {/* Routes communes */}
 
                     <Route
                         element={
@@ -89,7 +72,6 @@ const App = () => {
                             />
                         }
                     >
-
                         <Route
                             path="/stocks"
                             element={<Stocks />}
@@ -99,11 +81,9 @@ const App = () => {
                             path="/mouvements"
                             element={<Mouvements />}
                         />
-
                     </Route>
 
                 </Route>
-
             </Route>
 
             <Route
@@ -115,7 +95,6 @@ const App = () => {
                 path="*"
                 element={<Navigate to="/dashboard" replace />}
             />
-
         </Routes>
     )
 }
