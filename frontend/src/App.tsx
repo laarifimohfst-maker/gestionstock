@@ -13,6 +13,7 @@ import Fournisseurs from './pages/fournisseurs/Fournisseurs'
 import Produits from './pages/produits/Produits'
 import Entrepots from './pages/entrepots/Entrepots'
 import Stocks from './pages/stocks/Stocks'
+import Mouvements from './pages/mouvements/Mouvements'
 
 import ProtectedRoute from './components/ProtectedRoute'
 import RoleRoute from './components/RoleRoute'
@@ -96,7 +97,7 @@ const App = () => {
 
                         <Route
                             path="/mouvements"
-                            element={<h1>Mouvements de stock</h1>}
+                            element={<Mouvements />}
                         />
 
                     </Route>

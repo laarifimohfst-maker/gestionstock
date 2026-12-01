@@ -1,4 +1,3 @@
-
 package com.inventory.gestionstock.dto;
 
 import java.time.LocalDateTime;
@@ -17,6 +16,10 @@ public class MouvementStockResponseDTO {
     private TypeMouvement type;
 
     private Integer quantite;
+
+    private Long produitId;
+    private String produitReference;
+    private String produitNom;
 
     private Long stockSourceId;
     private String entrepotSource;
