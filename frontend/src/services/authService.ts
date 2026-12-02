@@ -1,28 +1,25 @@
 import api from './api'
 
 export interface LoginRequest {
-    email: string
-    motDePasse: string
+  email: string
+  motDePasse: string
 }
 
 export interface AuthResponse {
-    accessToken: string
-    tokenType: string
-    expiresIn: number
-    email: string
-    role: string
+  accessToken: string
+  tokenType: string
+  expiresIn: number
+  email: string
+  role: string
 }
 
 export const login = async (
-    credentials: LoginRequest
+  credentials: LoginRequest
 ): Promise<AuthResponse> => {
+  const response = await api.post<AuthResponse>(
+    '/api/auth/login',
+    credentials
+  )
 
-    const response = await api.post<AuthResponse>(
-        '/api/auth/login',
-        credentials
-    )
-
-    localStorage.setItem('token', response.data.accessToken)
-
-    return response.data
+  return response.data
 }

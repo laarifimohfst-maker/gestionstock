@@ -1,5 +1,10 @@
 package com.inventory.gestionstock.service;
 
+import java.nio.charset.StandardCharsets;
+import java.util.Locale;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
@@ -15,6 +20,9 @@ import lombok.RequiredArgsConstructor;
 @Configuration
 @RequiredArgsConstructor
 public class AdminInitializer {
+
+    private static final Logger logger =
+            LoggerFactory.getLogger(AdminInitializer.class);
 
     private final UtilisateurRepository utilisateurRepository;
     private final PasswordEncoder passwordEncoder;
@@ -36,11 +44,18 @@ public class AdminInitializer {
 
         return args -> {
 
-            if (adminEmail.isBlank() || adminPassword.isBlank()) {
+            if (adminEmail.isBlank() && adminPassword.isBlank()) {
                 return;
             }
 
-            String email = adminEmail.trim().toLowerCase();
+            if (adminEmail.isBlank() || adminPassword.isBlank()) {
+                throw new IllegalStateException(
+                        "Configuration administrateur incomplète."
+                );
+            }
+
+            String email = adminEmail.trim()
+                    .toLowerCase(Locale.ROOT);
 
             var utilisateurExistant =
                     utilisateurRepository.findByEmail(email);
@@ -49,40 +64,75 @@ public class AdminInitializer {
 
                 Utilisateur admin = utilisateurExistant.get();
 
-                if (resetPassword
-                        && admin.getRole() == RoleUtilisateur.ADMIN) {
+                if (!resetPassword) {
+                    return;
+                }
 
-                    admin.setMotDePasse(
-                            passwordEncoder.encode(adminPassword)
-                    );
-
-                    utilisateurRepository.save(admin);
-
-                    System.out.println(
-                            "Mot de passe administrateur réinitialisé."
+                if (admin.getRole() != RoleUtilisateur.ADMIN) {
+                    throw new IllegalStateException(
+                            "Le compte configuré n'est pas administrateur."
                     );
                 }
+
+                verifierMotDePasse();
+
+                admin.setMotDePasse(
+                        passwordEncoder.encode(adminPassword)
+                );
+
+                utilisateurRepository.save(admin);
+
+                logger.warn(
+                        "Mot de passe administrateur réinitialisé. "
+                        + "Désactivez ADMIN_RESET_PASSWORD."
+                );
 
                 return;
             }
 
             if (adminName.isBlank()) {
-                return;
+                throw new IllegalStateException(
+                        "Le nom de l'administrateur est obligatoire."
+                );
             }
+
+            if (adminName.trim().length() > 100
+                    || email.length() > 150) {
+                throw new IllegalStateException(
+                        "Configuration administrateur invalide."
+                );
+            }
+
+            verifierMotDePasse();
 
             Utilisateur admin = new Utilisateur();
 
             admin.setNom(adminName.trim());
             admin.setEmail(email);
+
             admin.setMotDePasse(
                     passwordEncoder.encode(adminPassword)
             );
+
             admin.setRole(RoleUtilisateur.ADMIN);
             admin.setActif(true);
 
             utilisateurRepository.save(admin);
 
-            System.out.println("Administrateur initial créé.");
+            logger.info("Administrateur initial créé.");
         };
+    }
+
+    private void verifierMotDePasse() {
+
+        int tailleOctets = adminPassword
+                .getBytes(StandardCharsets.UTF_8).length;
+
+        if (adminPassword.length() < 8 || tailleOctets > 72) {
+            throw new IllegalStateException(
+                    "Le mot de passe administrateur doit contenir "
+                    + "au moins 8 caractères et au maximum 72 octets."
+            );
+        }
     }
 }

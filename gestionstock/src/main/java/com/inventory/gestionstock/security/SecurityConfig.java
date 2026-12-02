@@ -1,7 +1,9 @@
 package com.inventory.gestionstock.security;
 
+import java.util.Arrays;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -31,6 +33,9 @@ public class SecurityConfig {
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
     private final UserDetailsService userDetailsService;
 
+    @Value("${app.cors.allowed-origins}")
+    private String allowedOrigins;
+
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
@@ -57,9 +62,12 @@ public class SecurityConfig {
 
         CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOrigins(
-                List.of("http://localhost:5173")
-        );
+        List<String> origins = Arrays.stream(allowedOrigins.split(","))
+                .map(String::trim)
+                .filter(origin -> !origin.isBlank())
+                .toList();
+
+        configuration.setAllowedOrigins(origins);
 
         configuration.setAllowedMethods(
                 List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
@@ -97,12 +105,45 @@ public class SecurityConfig {
                 )
             )
 
+            .exceptionHandling(exception -> exception
+
+                .authenticationEntryPoint((request, response, error) -> {
+                    response.setStatus(401);
+                    response.setContentType("application/json");
+                    response.setCharacterEncoding("UTF-8");
+
+                    response.getWriter().write("""
+                        {
+                            "status": 401,
+                            "error": "Unauthorized",
+                            "message": "Authentification requise ou session expirée."
+                        }
+                        """);
+                })
+
+                .accessDeniedHandler((request, response, error) -> {
+                    response.setStatus(403);
+                    response.setContentType("application/json");
+                    response.setCharacterEncoding("UTF-8");
+
+                    response.getWriter().write("""
+                        {
+                            "status": 403,
+                            "error": "Forbidden",
+                            "message": "Vous ne disposez pas des autorisations nécessaires."
+                        }
+                        """);
+                })
+            )
+
             .authenticationProvider(authenticationProvider())
 
             .authorizeHttpRequests(auth -> auth
 
-                .requestMatchers("/api/auth/**")
-                    .permitAll()
+                .requestMatchers(
+                    HttpMethod.POST,
+                    "/api/auth/login"
+                ).permitAll()
 
                 .requestMatchers("/api/dashboard/**")
                     .hasAnyRole("ADMIN", "GESTIONNAIRE")
@@ -110,14 +151,12 @@ public class SecurityConfig {
                 .requestMatchers("/api/utilisateurs/**")
                     .hasRole("ADMIN")
 
-                // Consultation nécessaire à la gestion des stocks
                 .requestMatchers(
                     HttpMethod.GET,
                     "/api/produits",
                     "/api/entrepots"
                 ).hasAnyRole("ADMIN", "GESTIONNAIRE")
 
-                // Administration des référentiels
                 .requestMatchers(
                     "/api/produits/**",
                     "/api/categories/**",
