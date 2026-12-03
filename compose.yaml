@@ -1,0 +1,113 @@
+name: gestionstock
+
+services:
+
+  # ==========================================
+  # Base de données MySQL
+  # ==========================================
+  mysql:
+    image: mysql:8.4
+    container_name: gestion-stock-mysql
+    restart: unless-stopped
+
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:?Variable obligatoire}
+      MYSQL_USER: ${MYSQL_USER:?Variable obligatoire}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Variable obligatoire}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Variable obligatoire}
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+    networks:
+      - gestionstock-network
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'mysqladmin ping -h 127.0.0.1 -u root -p"$${MYSQL_ROOT_PASSWORD}" --silent'
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  # ==========================================
+  # Backend Spring Boot
+  # ==========================================
+  backend:
+    build:
+      context: ./gestionstock
+      dockerfile: Dockerfile
+
+    image: gestionstock-backend:1.0.0
+    container_name: gestionstock-backend
+    restart: unless-stopped
+
+    environment:
+      SERVER_PORT: ${SERVER_PORT:-8080}
+
+      MYSQL_URL: ${MYSQL_URL:?Variable obligatoire}
+      MYSQL_USER: ${MYSQL_USER:?Variable obligatoire}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Variable obligatoire}
+
+      JPA_DDL_AUTO: ${JPA_DDL_AUTO:-update}
+      JPA_SHOW_SQL: ${JPA_SHOW_SQL:-false}
+      JPA_FORMAT_SQL: ${JPA_FORMAT_SQL:-false}
+
+      JWT_SECRET: ${JWT_SECRET:?Variable obligatoire}
+      JWT_EXPIRATION: ${JWT_EXPIRATION:-3600000}
+
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:8081}
+
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_NAME: ${ADMIN_NAME:-}
+      ADMIN_RESET_PASSWORD: ${ADMIN_RESET_PASSWORD:-false}
+
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+    networks:
+      - gestionstock-network
+
+  # ==========================================
+  # Frontend React + Nginx
+  # ==========================================
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    image: gestionstock-frontend:1.0.0
+    container_name: gestionstock-frontend
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-8081}:80"
+
+    depends_on:
+      backend:
+        condition: service_started
+
+    networks:
+      - gestionstock-network
+
+# ==========================================
+# Volume existant
+# ==========================================
+volumes:
+  mysql_data:
+    external: true
+    name: gestionstock_mysql_data
+
+# ==========================================
+# Réseau existant
+# ==========================================
+networks:
+  gestionstock-network:
+    external: true
+    name: gestionstock-network
