@@ -139,7 +139,8 @@ public class SecurityConfig {
             .authenticationProvider(authenticationProvider())
 
             .authorizeHttpRequests(auth -> auth
-
+                .requestMatchers(HttpMethod.GET, "/actuator/health")
+                .permitAll()
                 .requestMatchers(
                     HttpMethod.POST,
                     "/api/auth/login"

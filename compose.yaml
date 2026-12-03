@@ -74,6 +74,13 @@ services:
     networks:
       - gestionstock-network
 
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+
   # ==========================================
   # Frontend React + Nginx
   # ==========================================
@@ -91,7 +98,7 @@ services:
 
     depends_on:
       backend:
-        condition: service_started
+        condition: service_healthy
 
     networks:
       - gestionstock-network
