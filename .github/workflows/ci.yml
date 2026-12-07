@@ -93,3 +93,28 @@ jobs:
 
       - name: Compiler le frontend
         run: npm run build
+
+  # ==========================================
+  # Construction des images Docker
+  # ==========================================
+  docker-build:
+
+    runs-on: ubuntu-latest
+
+    needs:
+      - build-and-test
+      - frontend
+
+    steps:
+
+      - name: Recuperer le code source
+        uses: actions/checkout@v4
+
+      - name: Construire l'image backend
+        run: docker build -t gestionstock-backend:1.0.0 ./gestionstock
+
+      - name: Construire l'image frontend
+        run: docker build -t gestionstock-frontend:1.0.0 ./frontend
+
+      - name: Afficher les images Docker
+        run: docker images
