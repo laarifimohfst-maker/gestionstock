@@ -1,0 +1,126 @@
+name: gestionstock
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: gestion-stock-mysql
+    restart: unless-stopped
+
+    cpus: "0.75"
+    mem_limit: 1536m
+
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:?Variable obligatoire}
+      MYSQL_USER: ${MYSQL_USER:?Variable obligatoire}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Variable obligatoire}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Variable obligatoire}
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+    networks:
+      - gestionstock-network
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'mysqladmin ping -h 127.0.0.1 -u root -p"$${MYSQL_ROOT_PASSWORD}" --silent'
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  backend:
+    image: "${ECR_REGISTRY:?Variable obligatoire}/gestionstock-backend:${IMAGE_TAG:?Variable obligatoire}"
+    container_name: gestionstock-backend
+    restart: unless-stopped
+
+    cpus: "0.75"
+    mem_limit: 1536m
+
+    environment:
+      SERVER_PORT: "8080"
+
+      JAVA_TOOL_OPTIONS: "-Xms256m -Xmx768m"
+
+      MYSQL_URL: ${MYSQL_URL:?Variable obligatoire}
+      MYSQL_USER: ${MYSQL_USER:?Variable obligatoire}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Variable obligatoire}
+
+      JPA_DDL_AUTO: ${JPA_DDL_AUTO:-update}
+      JPA_SHOW_SQL: "false"
+      JPA_FORMAT_SQL: "false"
+
+      JWT_SECRET: ${JWT_SECRET:?Variable obligatoire}
+      JWT_EXPIRATION: ${JWT_EXPIRATION:-3600000}
+
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:?Variable obligatoire}
+
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_NAME: ${ADMIN_NAME:-}
+      ADMIN_RESET_PASSWORD: "false"
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+    networks:
+      - gestionstock-network
+
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -fsS
+        - http://localhost:8080/actuator/health
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  frontend:
+    image: "${ECR_REGISTRY:?Variable obligatoire}/gestionstock-frontend:${IMAGE_TAG:?Variable obligatoire}"
+    container_name: gestionstock-frontend
+    restart: unless-stopped
+
+    cpus: "0.25"
+    mem_limit: 256m
+
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-8081}:80"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    networks:
+      - gestionstock-network
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  gestionstock-network:
+    external: true
+    name: gestionstock-network
+
+volumes:
+  mysql_data:
+    external: true
+    name: gestionstock_mysql_data

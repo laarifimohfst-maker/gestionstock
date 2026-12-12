@@ -1,64 +1,120 @@
 # ==========================================
-# Variables d'environnement et secrets
+# VARIABLES D'ENVIRONNEMENT ET SECRETS
 # ==========================================
 
 .env
 .env.*
 
+# Fichiers modeles autorises
 !.env.example
+!.env.prod.example
+
+# Configuration publique du frontend
 !frontend/.env.development
 !frontend/.env.production
 
+# Cles privees et certificats sensibles
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
 # ==========================================
-# Backend Java / Spring Boot
+# BACKEND - JAVA / SPRING BOOT / MAVEN
 # ==========================================
 
 target/
 *.class
 *.jar
 *.war
+*.ear
 
-!.mvn/wrapper/maven-wrapper.jar
+# Maven Wrapper
+!**/.mvn/wrapper/maven-wrapper.jar
 
 # ==========================================
-# Frontend React
+# FRONTEND - REACT / NODE.JS / VITE
 # ==========================================
 
 node_modules/
 dist/
 dist-ssr/
 coverage/
+*.local
+*.tsbuildinfo
+.vite/
+.eslintcache
 
 # ==========================================
-# IDE
+# LOGS
+# ==========================================
+
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ==========================================
+# IDE - INTELLIJ IDEA
 # ==========================================
 
 .idea/
-.vscode/
-.settings/
-
 *.iml
-.classpath
+*.iws
+*.ipr
+out/
+
+# ==========================================
+# IDE - VISUAL STUDIO CODE
+# ==========================================
+
+.vscode/
+
+# ==========================================
+# IDE - ECLIPSE / SPRING TOOL SUITE
+# ==========================================
+
+.settings/
 .project
+.classpath
+.factorypath
+.apt_generated/
+.sts4-cache/
 
 # ==========================================
-# Logs
+# IDE - NETBEANS
 # ==========================================
 
-*.log
-logs/
-npm-debug.log*
+nbproject/private/
+nbbuild/
+nbdist/
+.nb-gradle/
 
 # ==========================================
-# Fichiers système
+# FICHIERS SYSTEME
 # ==========================================
 
 .DS_Store
 Thumbs.db
+Desktop.ini
 
 # ==========================================
-# Sauvegardes locales
+# SAUVEGARDES DE BASE DE DONNEES
 # ==========================================
 
 backups/
 *.sql.gz
+*.dump
+*.bak
+
+# ==========================================
+# FICHIERS TEMPORAIRES
+# ==========================================
+
+*.tmp
+*.swp
+*.swo
+*~
