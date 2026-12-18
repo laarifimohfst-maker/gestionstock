@@ -1,3 +1,4 @@
+
 name: CD Gestion de Stock
 
 on:
@@ -11,7 +12,6 @@ on:
 
 permissions:
   contents: read
-  id-token: write
 
 jobs:
   publish-images:
@@ -25,12 +25,29 @@ jobs:
 
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: read
+      id-token: write
+
+    outputs:
+      image_tag: ${{ steps.version.outputs.image_tag }}
+
     steps:
       - name: Recuperer le code source valide
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
           persist-credentials: false
+
+      - name: Generer le tag des images
+        id: version
+        env:
+          COMMIT_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          IMAGE_TAG="${COMMIT_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+
+          echo "image_tag=$IMAGE_TAG" >> "$GITHUB_OUTPUT"
+          echo "Tag genere : $IMAGE_TAG"
 
       - name: Authentification AWS via OIDC
         uses: aws-actions/configure-aws-credentials@v4
@@ -61,7 +78,7 @@ jobs:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
           ECR_BACKEND_REPOSITORY: ${{ vars.ECR_BACKEND_REPOSITORY }}
           ECR_FRONTEND_REPOSITORY: ${{ vars.ECR_FRONTEND_REPOSITORY }}
-          IMAGE_TAG: ${{ github.event.workflow_run.head_sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          IMAGE_TAG: ${{ steps.version.outputs.image_tag }}
         run: |
           docker build -t "$ECR_REGISTRY/$ECR_BACKEND_REPOSITORY:$IMAGE_TAG" ./gestionstock
           docker build -t "$ECR_REGISTRY/$ECR_FRONTEND_REPOSITORY:$IMAGE_TAG" ./frontend
@@ -71,7 +88,157 @@ jobs:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
           ECR_BACKEND_REPOSITORY: ${{ vars.ECR_BACKEND_REPOSITORY }}
           ECR_FRONTEND_REPOSITORY: ${{ vars.ECR_FRONTEND_REPOSITORY }}
-          IMAGE_TAG: ${{ github.event.workflow_run.head_sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          IMAGE_TAG: ${{ steps.version.outputs.image_tag }}
         run: |
           docker push "$ECR_REGISTRY/$ECR_BACKEND_REPOSITORY:$IMAGE_TAG"
           docker push "$ECR_REGISTRY/$ECR_FRONTEND_REPOSITORY:$IMAGE_TAG"
+
+  deploy:
+    name: Deploiement sur Amazon EC2
+
+    needs: publish-images
+
+    if: vars.CD_DEPLOY_ENABLED == 'true'
+
+    runs-on: ubuntu-latest
+
+    environment: production
+
+    timeout-minutes: 35
+
+    concurrency:
+      group: gestionstock-production
+      cancel-in-progress: false
+
+    permissions:
+      contents: read
+      id-token: write
+
+    env:
+      IMAGE_TAG: ${{ needs.publish-images.outputs.image_tag }}
+
+    steps:
+      - name: Verifier le tag des images
+        run: |
+          if [[ ! "$IMAGE_TAG" =~ ^[a-f0-9]{40}-[0-9]+-[0-9]+$ ]] || [[ ${#IMAGE_TAG} -gt 128 ]]; then
+            echo "Erreur : tag invalide."
+            exit 1
+          fi
+
+          echo "Tag valide : $IMAGE_TAG"
+
+      - name: Authentification AWS via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+          role-session-name: GestionStockGitHubDeploy
+
+      - name: Verifier l'identite AWS
+        env:
+          EXPECTED_ACCOUNT_ID: ${{ vars.AWS_ACCOUNT_ID }}
+        run: |
+          ACTUAL_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+
+          if [ "$ACTUAL_ACCOUNT_ID" != "$EXPECTED_ACCOUNT_ID" ]; then
+            echo "Erreur : compte AWS inattendu."
+            exit 1
+          fi
+
+          echo "Identite AWS verifiee avec succes."
+
+      - name: Verifier que le commit est toujours actuel
+        id: freshness
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          CURRENT_SHA=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+
+          if [ "$CURRENT_SHA" != "$EXPECTED_SHA" ]; then
+            echo "Commit obsolete : deploiement ignore."
+            echo "current=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Commit actuel : deploiement autorise."
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Declencher le deploiement via SSM
+        id: ssm
+        if: steps.freshness.outputs.current == 'true'
+        env:
+          INSTANCE_ID: ${{ vars.AWS_EC2_INSTANCE_ID }}
+          DOCUMENT_VERSION: ${{ vars.AWS_SSM_DOCUMENT_VERSION }}
+        run: |
+          [[ "$INSTANCE_ID" =~ ^i-[a-f0-9]+$ ]]
+          [[ "$DOCUMENT_VERSION" =~ ^[1-9][0-9]*$ ]]
+
+          COMMAND_ID=$(aws ssm send-command \
+            --document-name "GestionStockDeploy" \
+            --document-version "$DOCUMENT_VERSION" \
+            --instance-ids "$INSTANCE_ID" \
+            --parameters "ImageTag=$IMAGE_TAG" \
+            --timeout-seconds 120 \
+            --query "Command.CommandId" \
+            --output text)
+
+          [[ "$COMMAND_ID" =~ ^[a-f0-9-]{36}$ ]]
+
+          echo "command_id=$COMMAND_ID" >> "$GITHUB_OUTPUT"
+          echo "Commande SSM envoyee."
+
+      - name: Attendre le resultat du deploiement
+        if: steps.freshness.outputs.current == 'true'
+        env:
+          COMMAND_ID: ${{ steps.ssm.outputs.command_id }}
+          INSTANCE_ID: ${{ vars.AWS_EC2_INSTANCE_ID }}
+        run: |
+          DEADLINE=$((SECONDS + 1800))
+
+          while (( SECONDS < DEADLINE )); do
+
+            if ! RESULT=$(aws ssm get-command-invocation \
+              --command-id "$COMMAND_ID" \
+              --instance-id "$INSTANCE_ID" \
+              --query "Status" \
+              --output text 2>&1); then
+
+              if [[ "$RESULT" == *InvocationDoesNotExist* ]]; then
+                echo "Commande en cours d'enregistrement."
+                sleep 10
+                continue
+              fi
+
+              echo "Erreur lors de la consultation SSM."
+              exit 1
+            fi
+
+            STATUS="$RESULT"
+
+            echo "Statut SSM : $STATUS"
+
+            case "$STATUS" in
+              Success)
+                echo "Deploiement termine avec succes."
+                exit 0
+                ;;
+
+              Failed|TimedOut|Cancelled)
+                echo "Echec du deploiement."
+                exit 1
+                ;;
+
+              Pending|InProgress|Delayed|Cancelling)
+                sleep 10
+                ;;
+
+              *)
+                echo "Statut SSM inattendu."
+                exit 1
+                ;;
+            esac
+
+          done
+
+          echo "Delai maximal de suivi depasse."
+          exit 1
