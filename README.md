@@ -84,3 +84,5 @@ Des sauvegardes SQL régulières doivent également être réalisées.
 - Gestion de l'ordre de démarrage des services.
 - Reverse proxy Nginx.
 - Construction des images avec des Dockerfiles multi-stage.
+
+<!-- Test du déclenchement automatique Jenkins via Poll SCM. -->
