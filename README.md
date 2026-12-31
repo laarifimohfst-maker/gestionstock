@@ -86,3 +86,4 @@ Des sauvegardes SQL régulières doivent également être réalisées.
 - Construction des images avec des Dockerfiles multi-stage.
 
 <!-- Test du déclenchement automatique Jenkins via Poll SCM. -->
+<!-- CI/CD validation test -->
